@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puddle & Pine sample site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#14231d;--soft:#45554f;--pine:#17473a;--pine2:#1f5c4b;--sky:#dceef2;--line:#d5e2dd;--note:#fff3cf;--price:#1f5c4b;--sun:#ffc53d;--sunInk:#1d1a0e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1d18;--ink:#e8f1ed;--soft:#b4c6bf;--pine:#0f3329;--pine2:#174538;--sky:#132c33;--line:#28423a;--note:#3a3115;--price:#ffc53d}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1d18;--ink:#e8f1ed;--soft:#b4c6bf;--pine:#0f3329;--pine2:#174538;--sky:#132c33;--line:#28423a;--note:#3a3115;--price:#ffc53d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,"Nunito Sans",system-ui,sans-serif;font-weight:600;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5.2vw,54px)}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:21px;line-height:1.2}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+img,svg{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--sun);color:var(--sunInk);padding:10px 14px;border-radius:8px;font-weight:700;z-index:20}
+.skip:focus{top:10px}
+
+.sample{background:var(--note);color:var(--ink);font-size:14px;text-align:center;padding:8px 16px;border-bottom:1px solid var(--line)}
+.sample b{font-weight:700}
+
+header{position:sticky;top:0;z-index:10;background:var(--pine);color:#fff;border-bottom:1px solid #ffffff1f}
+.bar{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:1280px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Fredoka,sans-serif;font-weight:600;font-size:21px;line-height:1.1;white-space:nowrap}
+.brand svg{width:38px;height:38px;flex:none}
+.brand small{display:block;font:600 12px/1.2 "Nunito Sans",sans-serif;opacity:.85;letter-spacing:.01em}
+nav{margin-left:auto;display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:16px}
+nav a:hover{background:#ffffff1a}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit}
+.btn.main{background:var(--sun);color:var(--sunInk)}
+.btn.main:hover{background:#ffd56e}
+.btn.ghost{border-color:#ffffffb3;color:#fff;background:transparent}
+.btn.ghost:hover{background:#ffffff1a}
+.bar .btn{min-height:44px;padding:8px 18px;font-size:16px;flex:none}
+@media(max-width:960px){.bar{flex-wrap:wrap;row-gap:4px;padding-bottom:6px}.bar .btn{margin-left:auto}nav{order:3;width:100%;margin-left:-12px}html{scroll-padding-top:130px}}
+@media(max-width:400px){.brand small{display:none}}
+
+.hero{background:var(--pine);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.lead{font-size:clamp(17px,1.6vw,19px);color:#e3efe9}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 26px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0;padding:0;list-style:none;font-size:15px;color:#d5e6df}
+.facts b{display:block;color:#fff;font-size:17px}
+.art{border-radius:24px;overflow:hidden;box-shadow:0 20px 50px #00000040}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{order:-1}}
+
+.menu{background:var(--sky)}
+.menu .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:28px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.group{background:var(--bg);border-radius:20px;padding:22px clamp(18px,3vw,30px)}
+.group h3{display:flex;align-items:center;gap:10px}
+.group h3 svg{width:28px;height:28px;flex:none}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row strong{font-weight:700}
+.row span{grid-column:1;color:var(--soft);font-size:15px}
+.row em{grid-row:1;grid-column:2;font-style:normal;font-family:Fredoka,sans-serif;font-weight:600;font-size:21px;color:var(--price);white-space:nowrap}
+.fine{font-size:15px;color:var(--soft);margin:18px 0 0}
+
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s;position:relative}
+.steps li{position:relative;padding-top:64px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:48px;height:48px;border-radius:50%;background:var(--sun);color:var(--sunInk);font:700 22px/48px Fredoka,sans-serif;text-align:center;z-index:1}
+.steps li::after{content:"";position:absolute;top:23px;left:56px;right:-12px;height:3px;background:var(--line);border-radius:2px}
+.steps li:last-child::after{display:none}
+.steps p{font-size:16px;color:var(--soft)}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}.steps li{padding:0 0 4px 66px;min-height:56px}.steps li::after{top:54px;bottom:-14px;left:23px;right:auto;width:3px;height:auto}}
+
+.area{background:var(--pine);color:#fff}
+.area .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:820px){.area .wrap{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;padding:0;list-style:none}
+.chips li{background:#ffffff1a;border:1px solid #ffffff33;padding:8px 14px;border-radius:999px;font-weight:600}
+.area p{color:#dcebe5}
+.hours{background:#ffffff12;border-radius:20px;padding:24px clamp(18px,3vw,28px)}
+.hours dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 20px;margin:0}
+.hours dt{font-weight:700}
+.hours dd{margin:0;color:#dcebe5}
+
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:820px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+.van{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.van li{display:flex;gap:12px;align-items:flex-start}
+.van li svg{width:24px;height:24px;flex:none;margin-top:3px}
+.reviews{margin-top:28px;border:2px dashed var(--line);border-radius:20px;padding:20px 22px;color:var(--soft)}
+.reviews h3{color:var(--ink)}
+
+.book{background:var(--sky)}
+.book .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:860px){.book .wrap{grid-template-columns:minmax(0,1fr)}}
+form{background:var(--bg);border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}}
+.f{display:grid;gap:6px}
+.f.full{grid-column:1/-1}
+label{font-weight:700;font-size:15px}
+label .opt{font-weight:400;color:var(--soft)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:11px 12px;min-height:48px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--price)}
+textarea{min-height:96px;resize:vertical}
+form .btn{grid-column:1/-1;justify-self:start}
+#done{grid-column:1/-1;margin:0;padding:12px 14px;border-radius:12px;background:var(--note);font-weight:600}
+#done[hidden]{display:none}
+.contact{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px}
+.contact b{display:block}
+
+.faq .wrap{max-width:860px}
+details{border-top:1px solid var(--line);padding:4px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:18px;padding:14px 36px 14px 0;list-style:none;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:8px;font:600 26px/1 Fredoka,sans-serif;color:var(--price)}
+details[open] summary::after{content:"−"}
+details p{color:var(--soft);margin-top:0}
+
+footer{background:#0b241d;color:#d4e4dd;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:28px}
+@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+footer h3{color:#fff;font-size:18px}
+footer p{margin:0 0 .5em}
+footer .brand{color:#fff;margin-bottom:12px}
+.credit{border-top:1px solid #ffffff22;margin-top:28px;padding-top:18px;font-size:14px;color:#b9cdc5;max-width:1180px;margin-inline:auto}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="sample" role="note"><b>Sample site by Nihanth, not a real business.</b> The name, prices and contact details are made up.</div>
+
+<header>
+  <div class="bar">
+    <a class="brand" href="#top" aria-label="Puddle and Pine Mobile Dog Grooming, back to top">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2C20 2 6 18 6 26a14 14 0 0 0 28 0C34 18 20 2 20 2z" fill="#ffc53d"/><path d="M20 11l-6 9h3.5l-5 7H18v5h4v-5h5.5l-5-7H26z" fill="#17473a"/></svg>
+      <span>Puddle &amp; Pine<small>Mobile dog grooming</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#prices">Prices</a>
+      <a href="#how">How it works</a>
+      <a href="#area">Service area</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn main" href="#book">Book</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero band" id="top" aria-labelledby="h1">
+  <div class="wrap">
+    <div>
+      <h1 id="h1">Dog grooming in a van, parked right outside your door</h1>
+      <p class="lead">Full grooms, baths and nail trims for dogs in Sammamish, Issaquah and nearby Eastside neighborhoods. One dog at a time, no kennel wait and no car ride.</p>
+      <div class="cta">
+        <a class="btn main" href="#book">Request an appointment</a>
+        <a class="btn ghost" href="#prices">See prices</a>
+      </div>
+      <ul class="facts">
+        <li><b>Tuesday to Saturday</b>From 8 AM</li>
+        <li><b>Call or text</b>(425) 555-0142</li>
+        <li><b>About 90 minutes</b>for most full grooms</li>
+      </ul>
+    </div>
+    <div class="art">
+      <svg viewBox="0 0 640 460" role="img" aria-labelledby="artT">
+        <title id="artT">A grooming van with the Puddle and Pine logo parked on a wet street under tall evergreen trees, with a freshly groomed fluffy dog sitting beside a puddle.</title>
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9dbe4"/><stop offset="1" stop-color="#eaf5f2"/></linearGradient>
+          <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d6d6b"/><stop offset="1" stop-color="#3f4c4b"/></linearGradient>
+          <linearGradient id="pud" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd0dc"/><stop offset="1" stop-color="#5e9fb1"/></linearGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9f0f5"/><stop offset="1" stop-color="#8fbfcc"/></linearGradient>
+          <clipPath id="pc"><ellipse cx="190" cy="408" rx="120" ry="26"/></clipPath>
+        </defs>
+        <rect width="640" height="460" fill="url(#sky)"/>
+        <!-- far hills and trees -->
+        <path d="M0 250 Q120 200 240 235 T480 220 T640 230 V330 H0z" fill="#a9cfc6"/>
+        <g fill="#8dbdb1">
+          <path d="M40 270 l22-70 22 70z"/><path d="M90 268 l18-56 18 56z"/><path d="M500 262 l20-64 20 64z"/><path d="M548 266 l16-50 16 50z"/><path d="M590 264 l20-60 20 60z"/>
+        </g>
+        <!-- mid trees -->
+        <g fill="#4f8f78">
+          <path d="M0 300 l30-120 30 120z"/><path d="M455 300 l34-140 34 140z"/><path d="M530 300 l28-110 28 110z"/>
+        </g>
+        <!-- near pines -->
+        <g>
+          <path d="M560 330 L612 40 L664 330z" fill="#1f5c4b"/><path d="M612 40 L664 330 H612z" fill="#174a3c"/>
+          <path d="M-30 330 L22 70 L74 330z" fill="#1f5c4b"/><path d="M22 70 L74 330 H22z" fill="#174a3c"/>
+          <rect x="604" y="318" width="16" height="26" fill="#5b3b28"/><rect x="14" y="318" width="16" height="26" fill="#5b3b28"/>
+        </g>
+        <!-- road and curb -->
+        <rect y="330" width="640" height="130" fill="url(#road)"/>
+        <rect y="324" width="640" height="10" fill="#c9d4d0"/>
+        <g stroke="#e9eeec" stroke-width="5" stroke-linecap="round" opacity=".55"><path d="M40 440h70M180 440h70M320 440h70M460 440h70"/></g>
+        <!-- van shadow -->
+        <ellipse cx="400" cy="380" rx="190" ry="14" fill="#2c3736" opacity=".55"/>
+        <!-- van body -->
+        <path d="M222 168 Q222 152 238 152 H468 Q480 152 486 162 L540 250 Q548 262 548 276 V352 Q548 364 536 364 H234 Q222 364 222 352z" fill="#ffffff"/>
+        <path d="M222 300 H548 V352 Q548 364 536 364 H234 Q222 364 222 352z" fill="#e3ebe8"/>
+        <path d="M222 286 H548 V302 H222z" fill="#17473a"/>
+        <!-- cab window -->
+        <path d="M478 172 L528 252 H478z" fill="url(#glass)"/>
+        <path d="M478 172 L528 252 H478z" fill="none" stroke="#17473a" stroke-width="4"/>
+        <!-- sliding door seam and handle -->
+        <path d="M468 160 V356" stroke="#c9d6d1" stroke-width="3"/>
+        <rect x="450" y="266" width="12" height="5" rx="2" fill="#7c8c87"/>
+        <!-- logo on side, sized to fit the panel between the back of the van and the door -->
+        <g>
+          <path d="M349 164C349 164 333 182 333 192a16 16 0 0 0 32 0C365 182 349 164 349 164z" fill="#ffc53d"/>
+          <path d="M349 174l-7 10h4l-5 7h6v6h4v-6h6l-5-7h4z" fill="#17473a"/>
+          <text x="345" y="244" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="30" fill="#17473a" textLength="196" lengthAdjust="spacingAndGlyphs">Puddle &amp; Pine</text>
+          <text x="345" y="270" text-anchor="middle" font-family="Nunito Sans,sans-serif" font-weight="700" font-size="15" fill="#3d5a50" textLength="150" lengthAdjust="spacingAndGlyphs">Mobile dog grooming</text>
+        </g>
+        <!-- light edge -->
+        <path d="M238 155 H466" stroke="#ffffff" stroke-width="4" opacity=".9"/>
+        <!-- headlight / bumper -->
+        <rect x="536" y="300" width="14" height="18" rx="4" fill="#ffc53d"/>
+        <rect x="514" y="352" width="40" height="12" rx="4" fill="#9aa8a3"/>
+        <!-- wheels -->
+        <g><circle cx="292" cy="364" r="30" fill="#1d2524"/><circle cx="292" cy="364" r="13" fill="#b7c2be"/><circle cx="292" cy="364" r="5" fill="#5f6b68"/></g>
+        <g><circle cx="482" cy="364" r="30" fill="#1d2524"/><circle cx="482" cy="364" r="13" fill="#b7c2be"/><circle cx="482" cy="364" r="5" fill="#5f6b68"/></g>
+        <!-- puddle with reflection -->
+        <ellipse cx="190" cy="408" rx="120" ry="26" fill="url(#pud)"/>
+        <g clip-path="url(#pc)" opacity=".5">
+          <ellipse cx="160" cy="392" rx="34" ry="10" fill="#f6efe2"/>
+          <path d="M100 404 q30 -6 60 0 t60 0" stroke="#ffffff" stroke-width="3" fill="none" opacity=".8"/>
+          <path d="M140 420 q30 -6 60 0 t60 0" stroke="#ffffff" stroke-width="2" fill="none" opacity=".6"/>
+        </g>
+        <!-- dog shadow -->
+        <ellipse cx="164" cy="384" rx="58" ry="9" fill="#2c3736" opacity=".5"/>
+        <!-- dog: fluffy cream doodle sitting -->
+        <g>
+          <path d="M206 360 q26 -10 22 -40 q-2 -10 -10 -6 q2 22 -18 34z" fill="#efe1c8"/>
+          <ellipse cx="160" cy="336" rx="46" ry="48" fill="#f6ecdb"/>
+          <path d="M160 288 a46 48 0 0 1 0 96 a40 44 0 0 0 0 -96z" fill="#e9d9bd"/>
+          <ellipse cx="134" cy="378" rx="18" ry="10" fill="#f6ecdb"/>
+          <ellipse cx="180" cy="380" rx="18" ry="9" fill="#eadbbf"/>
+          <circle cx="150" cy="256" r="40" fill="#f6ecdb"/>
+          <circle cx="126" cy="236" r="16" fill="#fbf4e8"/><circle cx="150" cy="222" r="17" fill="#fbf4e8"/><circle cx="174" cy="236" r="15" fill="#fbf4e8"/>
+          <ellipse cx="112" cy="268" rx="15" ry="26" fill="#e6d4b4"/>
+          <ellipse cx="188" cy="268" rx="15" ry="26" fill="#ddc8a5"/>
+          <ellipse cx="150" cy="276" rx="20" ry="15" fill="#fbf4e8"/>
+          <ellipse cx="150" cy="268" rx="7" ry="5" fill="#2a2220"/>
+          <circle cx="136" cy="252" r="4.5" fill="#2a2220"/><circle cx="164" cy="252" r="4.5" fill="#2a2220"/>
+          <circle cx="137.5" cy="250.5" r="1.4" fill="#fff"/><circle cx="165.5" cy="250.5" r="1.4" fill="#fff"/>
+          <path d="M143 282 q7 6 14 0" stroke="#2a2220" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <!-- bandana -->
+          <path d="M122 292 Q150 306 178 292 L164 322 Q150 330 136 322z" fill="#ffc53d"/>
+          <path d="M122 292 Q150 306 178 292" stroke="#d99f1a" stroke-width="3" fill="none"/>
+        </g>
+        <!-- rain -->
+        <g stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".7">
+          <path d="M90 40l-6 16M200 24l-6 16M330 54l-6 16M420 30l-6 16M150 110l-6 16M380 110l-6 16M260 90l-6 16M520 70l-6 16M60 150l-6 16"/>
+        </g>
+        <!-- sparkles near dog -->
+        <g fill="#ffc53d"><path d="M214 236l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/><path d="M92 220l3 6 6 3-6 3-3 6-3-6-6-3 6-3z"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="menu band" id="prices" aria-labelledby="pricesH">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="pricesH">Services and prices</h2>
+      <p style="margin:0;color:var(--soft)">Every groom includes a warm bath, blow dry, brush out, nail trim and ear clean.</p>
+    </div>
+    <div class="cols">
+      <div class="group">
+        <h3><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#ffc53d"/><path d="M8 18c0-3 3-5 6-5s6 2 6 5-3 3-6 3-6 0-6-3zM8 10a2 2 0 1 0 0.1 0M12 7a2 2 0 1 0 .1 0M16 7a2 2 0 1 0 .1 0M20 10a2 2 0 1 0 .1 0" fill="#17473a"/></svg>Full grooms</h3>
+        <div class="row"><strong>Small dogs</strong><span>Up to 25 lb, such as a Shih Tzu or Maltese</span><em>from $115</em></div>
+        <div class="row"><strong>Medium dogs</strong><span>25 to 50 lb, such as a Cocker Spaniel or Aussie</span><em>from $135</em></div>
+        <div class="row"><strong>Large dogs</strong><span>Over 50 lb, such as a Goldendoodle or Lab</span><em>from $165</em></div>
+        <div class="row"><strong>Puppy's first groom</strong><span>Under 6 months, a short, gentle visit to get used to the van</span><em>$70</em></div>
+      </div>
+      <div class="group">
+        <h3><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#ffc53d"/><path d="M14 5s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z" fill="#17473a"/></svg>Baths and add-ons</h3>
+        <div class="row"><strong>Bath and tidy</strong><span>Bath, dry, brush out, plus a trim around face, feet and sanitary areas</span><em>from $85</em></div>
+        <div class="row"><strong>Nail trim and ear clean</strong><span>On its own, in about 15 minutes</span><em>$40</em></div>
+        <div class="row"><strong>De-shedding treatment</strong><span>For double coats like Huskies and Shepherds</span><em>+$25</em></div>
+        <div class="row"><strong>Teeth brushing</strong><span>Dog-safe toothpaste, added to any visit</span><em>+$15</em></div>
+      </div>
+    </div>
+    <p class="fine">Sample prices. The final price depends on your dog's size and coat, and we confirm it with you before the visit.</p>
+  </div>
+</section>
+
+<section class="band" id="how" aria-labelledby="howH">
+  <div class="wrap">
+    <h2 id="howH">How a mobile visit works</h2>
+    <p style="color:var(--soft)">The van brings its own water, power and dryer, so all we need is a spot to park near your door.</p>
+    <ol class="steps">
+      <li><h3>Request a time</h3><p>Send the form or text us. We reply within one business day with an open slot.</p></li>
+      <li><h3>Get a reminder</h3><p>We text the day before with a 30-minute arrival window.</p></li>
+      <li><h3>Groom in the van</h3><p>Your dog comes on board alone, so it's calm and quiet. You stay home and carry on with your day.</p></li>
+      <li><h3>Back at your door</h3><p>We walk your dog back in, clean and dry, and you pay by card or tap.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="area band" id="area" aria-labelledby="areaH">
+  <div class="wrap">
+    <div>
+      <h2 id="areaH">Where we go</h2>
+      <p>We groom at homes across the Sammamish plateau and the Issaquah area.</p>
+      <ul class="chips">
+        <li>Sammamish</li><li>Issaquah</li><li>Klahanie</li><li>Pine Lake</li><li>Issaquah Highlands</li><li>Redmond Ridge</li>
+      </ul>
+      <p>Just outside these areas? Ask anyway. We can often fit you in on a day we're nearby.</p>
+    </div>
+    <div class="hours">
+      <h3>Hours</h3>
+      <dl>
+        <dt>Tue to Fri</dt><dd>8 AM to 5 PM</dd>
+        <dt>Saturday</dt><dd>8 AM to 3 PM</dd>
+        <dt>Sun and Mon</dt><dd>Closed</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="about band" id="about" aria-labelledby="aboutH">
+  <div class="wrap">
+    <div>
+      <h2 id="aboutH">One groomer, one dog at a time</h2>
+      <p>Puddle &amp; Pine started because a lot of dogs hate the salon: the car ride, the noise and the wait in a kennel. In the van there are no other dogs and no dryers going off next door, just a quiet room on wheels a few steps from home.</p>
+      <p>Nervous dogs, seniors and dogs that get car sick tend to do best with a mobile groom. Tell us about your dog when you book, and we'll plan the visit around them.</p>
+    </div>
+    <div>
+      <h3>What's in the van</h3>
+      <ul class="van">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#ffc53d"/><path d="M7 12.5l3 3 7-7" stroke="#17473a" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>A raised tub with warm, fresh water</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#ffc53d"/><path d="M7 12.5l3 3 7-7" stroke="#17473a" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>A grooming table with a non-slip mat</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#ffc53d"/><path d="M7 12.5l3 3 7-7" stroke="#17473a" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>A quiet dryer, plus heat and air conditioning</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#ffc53d"/><path d="M7 12.5l3 3 7-7" stroke="#17473a" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>Gentle shampoos, with an unscented option</li>
+      </ul>
+      <div class="reviews">
+        <h3>Customer reviews</h3>
+        <p style="margin:0">On a real client's site, this space shows a few of their own Google reviews, used with their permission.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="book band" id="book" aria-labelledby="bookH">
+  <div class="wrap">
+    <div>
+      <h2 id="bookH">Request an appointment</h2>
+      <p>Tell us a little about your dog and when works for you. We'll reply with a time that fits.</p>
+      <ul class="contact">
+        <li><b>Call or text</b>(425) 555-0142</li>
+        <li><b>Email</b>hello@puddleandpine.example</li>
+        <li><b>Usual reply time</b>Within one business day</li>
+      </ul>
+    </div>
+    <form id="req" novalidate>
+      <div class="f"><label for="nm">Your name</label><input id="nm" name="name" autocomplete="name" required></div>
+      <div class="f"><label for="ph">Phone</label><input id="ph" name="phone" type="tel" autocomplete="tel" required></div>
+      <div class="f"><label for="dog">Dog's name</label><input id="dog" name="dog" required></div>
+      <div class="f"><label for="sz">Size</label>
+        <select id="sz" name="size"><option>Small, up to 25 lb</option><option>Medium, 25 to 50 lb</option><option>Large, over 50 lb</option></select></div>
+      <div class="f"><label for="sv">Service</label>
+        <select id="sv" name="service"><option>Full groom</option><option>Bath and tidy</option><option>Puppy's first groom</option><option>Nail trim and ear clean</option></select></div>
+      <div class="f"><label for="nb">Neighborhood</label><input id="nb" name="area" autocomplete="address-level2" placeholder="For example, Klahanie"></div>
+      <div class="f full"><label for="nt">Anything we should know? <span class="opt">(optional)</span></label><textarea id="nt" name="notes" placeholder="Breed, coat condition, how your dog feels about grooming, best days"></textarea></div>
+      <button class="btn main" type="submit">Send request</button>
+      <p id="done" role="status" hidden></p>
+    </form>
+  </div>
+</section>
+
+<section class="faq band" id="faq" aria-labelledby="faqH">
+  <div class="wrap">
+    <h2 id="faqH">Questions people ask</h2>
+    <details><summary>Do I need to be home?</summary><p>Someone needs to hand your dog to us and take them back, but you don't need to stay outside. Most people work from home or carry on with chores during the visit.</p></details>
+    <details><summary>Do you need my water or power?</summary><p>No. The van carries its own water and power. We only need a parking spot, such as your driveway or the street in front of your house.</p></details>
+    <details><summary>How often should my dog be groomed?</summary><p>Most curly and long-coated dogs do well every 6 to 8 weeks. Short coats can go longer between baths. We can set up a repeat visit so you don't have to remember.</p></details>
+    <details><summary>What if my dog is nervous or older?</summary><p>That's who mobile grooming suits best. We take breaks when needed and never rush. Let us know about any health concerns when you book.</p></details>
+    <details><summary>What's your cancellation policy?</summary><p>Please give us 24 hours' notice so we can offer the slot to someone else.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#top" aria-label="Puddle and Pine, back to top">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2C20 2 6 18 6 26a14 14 0 0 0 28 0C34 18 20 2 20 2z" fill="#ffc53d"/><path d="M20 11l-6 9h3.5l-5 7H18v5h4v-5h5.5l-5-7H26z" fill="#17473a"/></svg>
+        <span>Puddle &amp; Pine<small>Mobile dog grooming</small></span>
+      </a>
+      <p>Mobile dog grooming for Sammamish, Issaquah and nearby Eastside neighborhoods.</p>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <p>(425) 555-0142</p>
+      <p>hello@puddleandpine.example</p>
+    </div>
+    <div>
+      <h3>Hours</h3>
+      <p>Tue to Fri, 8 AM to 5 PM</p>
+      <p>Sat, 8 AM to 3 PM</p>
+    </div>
+  </div>
+  <p class="credit">Sample site by Nihanth, not a real business. Puddle &amp; Pine, its prices, phone number and email are made up to show what a site like this can look like.</p>
+</footer>
+
+<script>
+{
+  const f = document.getElementById('req');
+  const done = document.getElementById('done');
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const dog = document.getElementById('dog').value.trim();
+    done.textContent = 'Thanks' + (dog ? ', and hello to ' + dog : '') + '! This is a sample site, so nothing was sent. On a real site, this request would go to the groomer by email.';
+    done.hidden = false;
+  });
+}
+</script>
+</body>
+</html>
